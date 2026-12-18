@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navneet Kesarwani | Software Engineer</title>
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light' } catch {}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('#theme');
+  function setTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  setTheme(root.dataset.theme === 'dark');
+  toggle.onclick = () => {
+    setTheme(root.dataset.theme !== 'dark');
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  };
+
+  const email = document.querySelector('#email');
+  const label = document.querySelector('#copy span');
+  const message = document.querySelector('#status');
+  let timer;
+  document.querySelector('#copy').onclick = async () => {
+    message.textContent = '';
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+    } catch {
+      // Local files may have limited clipboard access.
+      const selection = window.getSelection();
+      selection.selectAllChildren(email);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      if (!copied) {
+        label.textContent = 'Copy email';
+        message.textContent = 'Please copy the selected email address manually.';
+        return;
+      }
+      selection.removeAllRanges();
+    }
+    clearTimeout(timer);
+    label.textContent = 'Email copied!';
+    timer = setTimeout(() => label.textContent = 'Copy email', 2000);
+  };
+});
+</script>
+<style>
+:root {
+  --bg:#f1effa; --surface:white; --ink:#201b35; --muted:#565269;
+  --accent:#6541be; --chip:#f3efff; --line:#e7e3ef; --button:#613ac2;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#100e1d; --surface:#201d32; --ink:#faf8ff; --muted:#cdc8de;
+  --accent:#c2a9ff; --chip:#342b50; --line:#403a56; --button:#7145d2;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+  padding:clamp(14px,4vw,40px); background:var(--bg); color:var(--ink);
+  font:1rem/1.55 "Segoe UI",Arial,sans-serif;
+}
+main {
+  width:min(100%,510px); min-width:0; border-radius:26px; overflow:hidden;
+  background:var(--surface); box-shadow:0 22px 65px #30196318,0 3px 10px #3019630a;
+}
+.cover { position:relative }
+.landscape { display:block; width:100%; height:clamp(130px,33vw,170px) }
+button {
+  font:inherit; font-weight:600; cursor:pointer; border:0; display:flex;
+  align-items:center; justify-content:center; gap:9px; transition:filter .15s;
+}
+button:hover { filter:brightness(.91) }
+button:focus-visible { outline:3px solid var(--ink); outline-offset:4px }
+button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round }
+#theme {
+  position:absolute; right:16px; top:16px; width:44px; height:44px;
+  border-radius:50%; background:#fffe; color:#312351;
+}
+#theme:focus-visible { outline-color:white; box-shadow:0 0 0 4px #231a41 }
+.sun, [data-theme=dark] .moon { display:none }
+[data-theme=dark] .sun { display:block }
+.content { padding:0 clamp(20px,6vw,38px) 35px }
+.avatar {
+  position:relative; margin-top:-50px; width:100px; height:100px;
+  border:5px solid var(--surface); border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(140deg,#8658ec,#472395); color:white;
+  font-size:2rem; letter-spacing:-1px; font-weight:650;
+}
+h1 { margin:15px 0 2px; font-size:clamp(1.55rem,6vw,2.1rem); letter-spacing:-.04em; line-height:1.2; overflow-wrap:anywhere }
+p { margin:0; color:var(--muted) }
+.role { color:var(--accent); font-weight:600; font-size:1.1rem }
+.intro { margin:18px 0 22px }
+h2 { font-size:.75rem; text-transform:uppercase; letter-spacing:.13em; color:var(--muted); margin:0 0 10px }
+ul { display:flex; gap:8px; flex-wrap:wrap; list-style:none; padding:0; margin:0 }
+li { background:var(--chip); color:var(--accent); padding:6px 14px; font-size:.9rem; font-weight:600; border-radius:22px }
+footer { border-top:1px solid var(--line); margin-top:28px; padding-top:24px }
+#email { display:block; text-align:center; overflow-wrap:anywhere; font-size:.95rem; margin-bottom:14px; user-select:all }
+#copy { color:white; background:var(--button); border-radius:12px; width:100%; min-height:50px; padding:12px }
+#status { text-align:center; font-size:.9rem }
+#status:not(:empty) { margin-top:10px }
+ul + h2 { margin-top:18px }
+</style>
+</head>
+<body>
+<main aria-labelledby="name">
+<div class="cover">
+<svg class="landscape" viewBox="0 0 510 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#7960ce"/><stop offset=".6" stop-color="#efabcf"/><stop offset="1" stop-color="#ffce9c"/>
+  </linearGradient>
+  <path id="pine" d="M0 0l-5 13h3l-6 11h4l-7 13h9v6h4v-6h9L4 24h4L2 13h3Z"/>
+</defs>
+<rect width="510" height="170" fill="url(#sky)"/>
+<circle cx="336" cy="83" r="43" fill="#ffdfb9" opacity=".2"/>
+<circle cx="336" cy="83" r="31" fill="#fff1cd"/>
+<path stroke="#fff" stroke-linecap="round" d="M64 28h.6m66 29h1m54-38h1m77 25h1m125-22h1m-166 45h1M96 38h7m-3.5-3.5v7M292 21h6m-3-3v6"/>
+<path fill="#bc84c4" d="M0 92L62 64l67 31 54-19 62 34 41-14 39 12 62-36 21 6 52-21 50 18v95H0Z"/>
+<path fill="#8964b9" d="M0 63l45 18 24-3 70 34 41-9 64 21 41-6 68 14 70-45 30 7 57-24v100H0Z"/>
+<path fill="#583f95" d="M0 96q67-12 158 35l86 20 80-13 77-26 36-2 73-24v84H0Z"/>
+<g fill="#322561">
+<path d="M0 116q78-4 176 39l86 15H0ZM269 170q125-23 241-64v64Z"/>
+<use href="#pine" transform="translate(18 63) scale(1.6)"/><use href="#pine" x="41" y="84"/><use href="#pine" x="60" y="96"/>
+<use href="#pine" x="416" y="100"/><use href="#pine" transform="translate(442 80) scale(1.3)"/><use href="#pine" x="461" y="88"/><use href="#pine" transform="translate(486 51) scale(1.8)"/><use href="#pine" x="505" y="78"/>
+</g>
+</svg>
+<button id="theme" aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg>
+</button>
+</div>
+<div class="content">
+<header>
+<div class="avatar" aria-hidden="true">NK</div>
+<h1 id="name">Navneet Kesarwani</h1>
+<p class="role">Software Engineer</p>
+</header>
+<p class="intro">I build web applications from responsive user interfaces to backend APIs. I enjoy turning requirements into practical features, troubleshooting issues, and improving applications through iteration. I value accessible design, reliable behavior, and clean code that is easy for teammates to maintain.</p>
+<section aria-label="Skills">
+<h2 id="skills">Core skills</h2>
+<ul><li>JavaScript</li><li>React</li><li>Node.js</li></ul>
+  <h2>Also familiar with</h2>
+  <ul><li>REST APIs</li><li>MongoDB</li><li>Git</li><li>Docker</li></ul>
+</section>
+<footer>
+<span id="email">navneetkesarwani9@gmail.com</span>
+<button id="copy">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+<span aria-live="polite">Copy email</span>
+</button>
+<p id="status" role="status"></p>
+</footer>
+</div>
+</main>
+
+</body>
+</html>
